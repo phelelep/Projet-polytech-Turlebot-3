@@ -38,3 +38,8 @@ ros2 run nav2_map_server map_saver_cli -f ~/sim_map
 
 Report (5 pages), code and demo video due on 25 January 2027.
 
+## Logs Raspberry Pi 4
+
+hostname: "GyroZeppeli"
+password: oui
+name: "gyro_zeppeli"
