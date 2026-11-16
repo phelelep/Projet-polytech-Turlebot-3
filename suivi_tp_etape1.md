@@ -15,8 +15,8 @@
 | 1.3c | Carte en direct dans RViz | ✅ fonctionne (carte encore floue → 1.3f) |
 | 1.3d | Démo depuis le bag | ✅ fait (même résultat qu'en direct) |
 | 1.3e | Launch file (une seule commande) | ✅ fait |
-| 1.3f | Carte nette : régler Cartographer sur le bag | ⬜ à faire |
-| **1.4** | **Première carte des bâtiments Polytech** | ⬜ après 1.3f (carte nette) |
+| 1.3f | Carte nette : régler Cartographer sur le bag | ✅ fait |
+| **1.4** | **Première carte des bâtiments Polytech** | ✅ fait |
 | 1.4a | Préparer outils et parcours | ⬜ |
 | 1.4b | Enregistrer le parcours (bag) | ⬜ |
 | 1.4c | Construire la carte depuis le bag | ⬜ |
@@ -100,32 +100,51 @@ cd ~/slam && ros2 bag play scan_bag --clock
 
 **But** : remplacer les terminaux 2 à 4 (Cartographer, carte, RViz) (4 terminaux → 2). Le même fichier sert en direct et depuis le bag (argument `use_sim_time`). 
 
+en fonction du type de lydar il faut lancer
+```bash
+ros2 launch rplidar_ros rplidar_a1_launch.py                    # RPLidar
+ros2 launch hls_lfcd_lds_driver hlds_laser.launch.py            # LDS-01
+ros2 launch ld08_driver ld08.launch.py                          # LDS-02
+```
+
 ```bash
 # En direct
-ros2 launch rplidar_ros rplidar_a1_launch.py          # terminal 1
-ros2 launch ~/slam/launch/slam.launch.py              # terminal 2
-
-# Depuis le bag (lidar débranché)
-ros2 launch ~/slam/launch/slam.launch.py use_sim_time:=true    # terminal 1
-ros2 bag play ~/slam/scan_bag --clock                          # terminal 2, en dernier
+ros2 launch rplidar_ros rplidar_a1_launch.py          # terminal 1 ## lidar standalone
+ros2 launch /media/share/Projet-polytech-Turlebot-3/slam/launch/slam.launch.py       #terminal 2
 ```
 
 ### 1.3f — Carte nette
 
 **But** : des murs nets sur la carte, indispensable avant le 1.4 (carte de Polytech). Le bag sert de banc d'essai : on règle Cartographer et on rejoue, sans bouger le lidar.
 
-**Constat** : la carte en direct et celle du bag sont identiques et floues (forme en étoile). Le défaut vient donc des données (mouvement trop rapide, lidar pas horizontal) ou de la config.
-
 ```bash
+# lancer le lider 
+ros2 launch rplidar_ros rplidar_a1_launch.py 
+
 # 1. Test statique : lidar à plat 10 s, puis rejouer ce bag
-ros2 bag record -o scan_static /scan
+ros2 bag record -o scan_static /scan 
+#Enregistre tous les messages du topic /scan
 # → murs nets ? alors la config est bonne
 
 # 2. Nouveau bag en mouvement lent (lidar horizontal, tour complet en ~15 s)
 ros2 bag record -o scan_slow /scan
+#Même chose, mais en déplaçant le lidar lentement (horizontal, un tour complet en ~15 s).
 
 # 3. Si toujours flou : ajuster lidar_2d.lua, puis rejouer le bag
 ```
+
+**Rejouer un bag** (lidar débranché, driver arrêté). Remplacer `scan_static` par `scan_slow` ou `scan_bag` selon le bag.
+
+```bash
+bash /media/share/Projet-polytech-Turlebot-3/replayBag.sh scan_static
+```
+
+Options utiles de `bag play` :
+- `--rate 0.5` : rejoue deux fois plus lentement (VM trop juste)
+- `--loop` : rejoue en boucle
+- `--start-offset 20` : démarre à la 20e seconde
+
+Avant chaque nouvel essai (après avoir modifié `lidar_2d.lua`) : `Ctrl+C` sur les terminaux 1 à 3, relancer, supprimer puis rajouter le display Map dans RViz. Attendre la **fin du bag** avant de juger la carte.
 
 ---
 
@@ -165,11 +184,7 @@ Consignes :
 ### 1.4c — Construire la carte
 
 ```bash
-# terminal 1
-ros2 launch ~/slam/launch/slam.launch.py use_sim_time:=true
-
-# terminal 2
-ros2 bag play ~/slam/bags/polytech_01 --clock
+bash /media/share/Projet-polytech-Turlebot-3/replayBag.sh bags/polytech_01
 ```
 
 Attendre la **fin du bag** avant d'arrêter quoi que ce soit.

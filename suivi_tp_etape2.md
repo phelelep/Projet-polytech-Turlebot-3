@@ -46,13 +46,10 @@
 
 ### 2.2d — Premier démarrage
 1. Insérer la SD, alimenter le Pi, attendre 2–3 min.
-2. Depuis le laptop (même Wi-Fi) : `ssh <user>@<hostname>.local`
+2. Depuis le laptop (même Wi-Fi) : `ssh guda@GyroZeppeli.local`
 3. Sinon, chercher l'IP dans l'interface de la box ou du routeur, ou `nmap -sn <réseau>/24`.
 
-### 2.2e — Installer (en SSH)
-1. Copier le script : `scp install.sh <user>@<ip>:~`
-2. L'exécuter sur le Pi, laisser finir.
-3. `source ~/.bashrc`, puis `ros2 --help` pour vérifier.
+### 2.2e — Installer ROS2
 
 ### 2.2f — Configurer
 1. `export TURTLEBOT3_MODEL=burger` ; `LDS_MODEL=LDS-01` ou `LDS-02` selon le lidar.
