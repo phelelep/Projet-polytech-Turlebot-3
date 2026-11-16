@@ -40,4 +40,9 @@ Report (5 pages), code and demo video due on 25 January 2027.
 
 ## Logs Raspberry Pi 4
 
-ssh guda@GyroZeppeli.local
+//ssh guda@GyroZeppeli.local
+
+Nom: Guda
+nom pc: guda-dektop
+username: guda
+password: gudaguda
