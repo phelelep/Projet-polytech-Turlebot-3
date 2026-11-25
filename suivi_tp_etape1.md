@@ -17,13 +17,11 @@
 | 1.3e | Launch file (une seule commande) | ✅ fait |
 | 1.3f | Carte nette : régler Cartographer sur le bag | ✅ fait |
 | **1.4** | **Première carte des bâtiments Polytech** | ✅ fait |
-| 1.4a | Préparer outils et parcours | ⬜ |
-| 1.4b | Enregistrer le parcours (bag) | ⬜ |
-| 1.4c | Construire la carte depuis le bag | ⬜ |
-| 1.4d | Sauvegarder la carte (`.pgm`/`.yaml` + `.pbstream`) | ⬜ |
-| 1.4e | Vérifier et archiver (GitLab, capture pour le rapport) | ⬜ |
-| 2.x | SLAM sur Raspberry Pi 4 + TurtleBot3 | ⬜ |
-| 3.x | Navigation autonome + rendu final (25 janvier 2027) | ⬜ |
+| 1.4a | Préparer outils et parcours | ✅ |
+| 1.4b | Enregistrer le parcours (bag) | ✅ |
+| 1.4c | Construire la carte depuis le bag | ✅ |
+| 1.4d | Sauvegarder la carte (`.pgm`/`.yaml` + `.pbstream`) | ✅ |
+| 1.4e | Vérifier et archiver (GitLab, capture pour le rapport) | ✅ |
 
 ---
 
@@ -182,7 +180,7 @@ Consignes :
 - une zone par bag (`polytech_01`, `polytech_02`…), puis `ros2 bag info` pour contrôler.
 
 ### 1.4c — Construire la carte
-
+on rejoue le bag du parcours dans Cartographer pour qu'il reconstruise la carte de Polytech à partir des données du lidar.
 ```bash
 bash /media/share/Projet-polytech-Turlebot-3/replayBag.sh bags/polytech_01
 ```
@@ -190,7 +188,7 @@ bash /media/share/Projet-polytech-Turlebot-3/replayBag.sh bags/polytech_01
 Attendre la **fin du bag** avant d'arrêter quoi que ce soit.
 
 ### 1.4d — Sauvegarder
-
+on sauvegarde cette carte en fichiers (.pgm + .yaml pour la navigation, .pbstream pour recharger l'état de Cartographer)
 Cartographer doit tourner encore, bag terminé.
 
 ```bash
@@ -205,7 +203,7 @@ ros2 service call /write_state cartographer_ros_msgs/srv/WriteState "{filename: 
 Ces fichiers resserviront pour 2.6 et 3.1 (navigation). Commandes non testées : en cas d'erreur, noter le message.
 
 ### 1.4e — Vérifier et archiver
-
+on vérifie que la carte est nette, puis on l'archive (dépôt GitLab, capture d'écran pour le rapport).
 ```bash
 cat ~/slam/maps/polytech_01.yaml        # resolution: 0.05, origin, image: polytech_01.pgm
 xdg-open ~/slam/maps/polytech_01.pgm    # murs nets, pas de doublons
@@ -215,14 +213,3 @@ xdg-open ~/slam/maps/polytech_01.pgm    # murs nets, pas de doublons
 - Mettre `maps/`, `config/`, `launch/` et le `README.md` dans le dépôt GitLab. Les bags sont volumineux : ne pas les versionner.
 
 ---
-
-## Dépannage rapide
-
-| Symptôme | Action |
-|---|---|
-| `ros2: command not found` | `source ~/.bashrc` (ou ouvrir un nouveau terminal) |
-| `rviz2` introuvable | `sudo apt install ros-humble-rviz2 -y` |
-| Pas de `/dev/ttyUSB0` | UTM : sortir du plein écran → icône USB → choisir « CP2102 » (à refaire à chaque redémarrage de la VM) |
-| `Temporary failure resolving` | `sudo resolvectl dns enp0s1 1.1.1.1 8.8.8.8` |
-| Display Map : « No map received » | Durability Policy sur `Transient Local` ; vérifier que le terminal 3 tourne |
-| Carte floue / en étoile | voir « Pour une carte propre » (1.3c) |
