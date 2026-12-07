@@ -18,9 +18,8 @@
 | 2.3b | SSH sans mot de passe (clé) | ✅ fait |
 | 2.3c | Topics visibles des deux côtés | ✅ fait |
 | **2.4** | **SLAM + affichage sur le laptop** | ✅ fait |
-| **2.5** | **Téléopération depuis le laptop** | ⬜ |
+| **2.5** | **Téléopération depuis le laptop** | ✅ fait  |
 | **2.6** | **Carte complète de Polytech (+ données)** | ⬜ |
-| 3.x | Navigation autonome + rendu final (25 janvier 2027) | ⬜ |
 
 ---
 
@@ -119,14 +118,21 @@ Pilote avec w/x (avancer/reculer), a/d (tourner), s (stop).
 1. Choisir un parcours en **boucle fermée**.
 2. Enregistrer un bag : 
 ```bash
-ros2 launch turtlebot3_bringup robot.launch.py
-LIBGL_ALWAYS_SOFTWARE=1 ros2 launch turtlebot3_cartographer cartographer.launch.py
-ros2 bag record -o ~/slam/bags/polytech_robot /scan /odom /tf /tf_static
-ros2 run turtlebot3_teleop teleop_keyboard
+ssh guda@172.20.10.3
+PI SSH -> ros2 launch turtlebot3_bringup robot.launch.py
+VM -> LIBGL_ALWAYS_SOFTWARE=1 ros2 launch turtlebot3_cartographer cartographer.launch.py
+VM -> ros2 bag record -o /media/share/Projet-polytech-Turlebot-3/slam/bags/polytech_robot /scan /odom /tf /tf_static
+VM -> ros2 run turtlebot3_teleop teleop_keyboard
 ```
 3. Téléopérer lentement, tour complet.
-4. `ros2 run nav2_map_server map_saver_cli -f ~/slam/maps/polytech_final`
+4. `ros2 run nav2_map_server map_saver_cli -f /media/share/Projet-polytech-Turlebot-3/slam/maps/polytech_finalV1 --ros-args -p save_map_timeout:=10.0` //prend la carte que cartographer affiche en ce moment et l'enregistre sous forme d'image
 5. Sauvegarder le `.pbstream` (`/finish_trajectory` puis `/write_state`).
+ros2 service call /finish_trajectory cartographer_ros_msgs/srv/FinishTrajectory "{trajectory_id: 0}"
+ros2 service call /write_state cartographer_ros_msgs/srv/WriteState "{filename: '$HOME/slam/maps/polytech_finalV1.pbstream', include_unfinished_submaps: true}"
 6. Archiver `maps/`, `config/`, `launch/` sur GitLab. Pas de bags.
 7. Capture RViz pour le rapport.
 
+vocab : 
+BAG : enregistrement brut (/scan /odom)
+MAP : resultats -> unamge du batiments  (.pgm .yaml)
+pas de bag sur git car ca pèse beaucoup 
