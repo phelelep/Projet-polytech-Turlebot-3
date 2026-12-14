@@ -41,3 +41,21 @@ Report (5 pages), code and demo video due on 25 January 2027.
 ## Logs Raspberry Pi 4
 
 //ssh guda@172.20.10.3
+
+
+
+### pour le rappot 
+
+enregistrement de l'écran pour vidéo du robot qui avance pour faire la démo 
+et pour le rapport : 
+* 5 à 7 pages 
+* décrire la partie technique du projet (software, partie logicielle). 
+* décrire la partie hardware (lidar, la carte, batterie) 
+* une partie sur le slam (rviz)
+* Analyse du fonctionnement du robot (conditions de tests et points à améliorer)
+
+
+le renre sous la forme d'un projet github. dépot git avant 25 janvier. 
+
+Une soutenance le 25 janvier avec au moins 10 min de présentation par binôme. quelques slides 
+Le dépôt git avant cette date. 
