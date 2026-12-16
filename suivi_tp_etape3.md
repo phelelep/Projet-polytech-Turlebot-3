@@ -56,8 +56,7 @@ Contrôle sur la VM : `ros2 topic list` → `/scan`, `/odom` visibles.
 **But** : charger la carte, la localisation (AMCL) et RViz en une commande.
 
 ```bash
-LIBGL_ALWAYS_SOFTWARE=1 ros2 launch turtlebot3_navigation2 navigation2.launch.py \
-  map:=/media/share/Projet-polytech-Turlebot-3/slam/maps/polytech_finalV1.yaml
+LIBGL_ALWAYS_SOFTWARE=1 ros2 launch turtlebot3_navigation2 navigation2.launch.py map:=/media/share/Projet-polytech-Turlebot-3/slam/maps/polytech_robot4.yaml
 ```
 
 Pour le couloir : remplacer par `polytech_robot3.yaml`.

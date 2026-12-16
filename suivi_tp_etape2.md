@@ -121,11 +121,11 @@ Pilote avec w/x (avancer/reculer), a/d (tourner), s (stop).
 ssh guda@172.20.10.3
 PI SSH -> ros2 launch turtlebot3_bringup robot.launch.py
 VM -> LIBGL_ALWAYS_SOFTWARE=1 ros2 launch turtlebot3_cartographer cartographer.launch.py
-VM -> ros2 bag record -o /media/share/Projet-polytech-Turlebot-3/slam/bags/polytech_robot /scan /odom /tf /tf_static
+VM -> ros2 bag record -o /media/share/Projet-polytech-Turlebot-3/slam/bags/polytech_robot4 /scan /odom /tf /tf_static
 VM -> ros2 run turtlebot3_teleop teleop_keyboard
 ```
 3. Téléopérer lentement, tour complet.
-4. `ros2 run nav2_map_server map_saver_cli -f /media/share/Projet-polytech-Turlebot-3/slam/maps/polytech_finalV1 --ros-args -p save_map_timeout:=10.0` //prend la carte que cartographer affiche en ce moment et l'enregistre sous forme d'image
+4. `ros2 run nav2_map_server map_saver_cli -f /media/share/Projet-polytech-Turlebot-3/slam/maps/polytech_robot4 --ros-args -p save_map_timeout:=10.0` //prend la carte que cartographer affiche en ce moment et l'enregistre sous forme d'image
 5. Sauvegarder le `.pbstream` (`/finish_trajectory` puis `/write_state`).
 ros2 service call /finish_trajectory cartographer_ros_msgs/srv/FinishTrajectory "{trajectory_id: 0}"
 ros2 service call /write_state cartographer_ros_msgs/srv/WriteState "{filename: '$HOME/slam/maps/polytech_finalV1.pbstream', include_unfinished_submaps: true}"

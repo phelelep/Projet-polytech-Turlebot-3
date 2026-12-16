@@ -34,14 +34,19 @@ ros2 run turtlebot3_teleop teleop_keyboard
 ros2 run nav2_map_server map_saver_cli -f ~/sim_map
 ```
 
+## Évolution future
+
+Priorité : Nav2 d'abord (rendu le 25 janvier 2027). La suite est en bonus, à comparer à Nav2 dans le même couloir.
+
+1. **Évitement réactif.** Un nœud lit `/scan` et publie `/cmd_vel` : s'il y a un obstacle devant, le robot tourne vers le côté le plus libre. Léger, il tourne sur la Pi 4.
+2. **Vraie IA.** Un petit réseau de neurones appris par imitation : entrée les 360 points du lidar, sortie `/cmd_vel`.
+   - Entraînement sur le Mac, à partir de bags enregistrés en teleop qui contiennent `/cmd_vel`. Les bags actuels (`polytech_robot2`, `polytech_robot3`) n'ont que `/scan`, `/odom`, `/tf`, `/tf_static` : il faut en enregistrer de nouveaux.
+   - Inférence sur la Pi en ONNX ou TFLite.
+   - Apprentissage par renforcement écarté : pas de simulateur (Gazebo sauté).
+
 ## Deadline
 
 Report (5 pages), code and demo video due on 25 January 2027.
-
-## Logs Raspberry Pi 4
-
-//ssh guda@172.20.10.3
-
 
 
 ### pour le rappot 
@@ -59,3 +64,8 @@ le renre sous la forme d'un projet github. dépot git avant 25 janvier.
 
 Une soutenance le 25 janvier avec au moins 10 min de présentation par binôme. quelques slides 
 Le dépôt git avant cette date. 
+
+## info 
+bags/robot_polytech3 - batB etage1
+bags/robot_polytech4 - batB etage2
+bags/robot_polytech5 - batA etage1
